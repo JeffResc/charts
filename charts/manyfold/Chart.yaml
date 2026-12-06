@@ -31,7 +31,7 @@ appVersion: "0.154.4" # renovate: image=ghcr.io/manyfold3d/manyfold
 
 dependencies:
   - name: valkey
-    version: 6.3.21
+    version: 7.0.1
     condition: valkey.enabled
     repository: https://charts.bitnami.com/bitnami
   - name: postgresql
