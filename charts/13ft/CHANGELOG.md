@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/JeffResc/charts/compare/13ft-0.2.1...13ft-0.2.2) (2026-12-29)
+
+
+### Miscellaneous
+
+* **deps:** update ghcr.io/wasi-master/13ft docker tag to v0.5.1 ([#372](https://github.com/JeffResc/charts/issues/372)) ([0a92c8b](https://github.com/JeffResc/charts/commit/0a92c8b4f0ae2aeb935a292b5cc1fccc573906c9))
+
 ## [0.2.1](https://github.com/JeffResc/charts/compare/13ft-0.2.0...13ft-0.2.1) (2026-12-29)
 
 
