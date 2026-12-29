@@ -2,6 +2,22 @@ apiVersion: v1
 entries:
   13ft:
   - apiVersion: v2
+    appVersion: 0.5.1
+    created: "2026-12-29T22:32:12.992296793Z"
+    description: Custom 12ft.io replacement
+    digest: d526e94415e5d9c38cfaa1adfb52ff45d8253d1d8656f7e70f8a45c621b50084
+    maintainers:
+    - email: jeff@jeffresc.dev
+      name: Jeff Rescignano
+    name: 13ft
+    sources:
+    - https://github.com/jeffresc/charts
+    - https://github.com/traccar/traccar
+    type: application
+    urls:
+    - https://github.com/JeffResc/charts/releases/download/13ft-0.2.2/13ft-0.2.2.tgz
+    version: 0.2.2
+  - apiVersion: v2
     appVersion: 0.5.0
     created: "2026-12-29T03:51:53.128816445Z"
     description: Custom 12ft.io replacement
@@ -1259,4 +1275,4 @@ entries:
     urls:
     - https://github.com/JeffResc/charts/releases/download/traccar-0.1.0/traccar-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-29T03:53:47.60214322Z"
+generated: "2026-12-29T22:32:12.991831337Z"
