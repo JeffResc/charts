@@ -1,5 +1,44 @@
 # Changelog
 
+## [0.2.2](https://github.com/JeffResc/charts/compare/newt-0.2.1...newt-0.2.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **newt:** restore chart version to 0.2.1 ([7dcf798](https://github.com/JeffResc/charts/commit/7dcf7988d3ccfe569facedf12f573a03e27d92cd))
+* **newt:** restore chart version to 0.2.1 so the next release does not reuse an existing version ([cc18c03](https://github.com/JeffResc/charts/commit/cc18c03a75b9165f4f0072b239c1ec868b01fd5a))
+
+
+### Miscellaneous
+
+* **deps:** update fosrl/newt docker tag to v1.11.0 ([928a3a7](https://github.com/JeffResc/charts/commit/928a3a73106a183173acb29b24cb4dbf17ad2cf3))
+* **deps:** update fosrl/newt docker tag to v1.11.0 ([53ab7ff](https://github.com/JeffResc/charts/commit/53ab7ff91e5d1106313c19c429ebbd3631abb084))
+* **deps:** update fosrl/newt docker tag to v1.12.0 ([#158](https://github.com/JeffResc/charts/issues/158)) ([b1c6fa3](https://github.com/JeffResc/charts/commit/b1c6fa376b1370c891378d297a02c9c8d2405e7e))
+* **deps:** update fosrl/newt docker tag to v1.12.2 ([#159](https://github.com/JeffResc/charts/issues/159)) ([fb15aaa](https://github.com/JeffResc/charts/commit/fb15aaa8a265adb0f59f765d7e12191ed02ff54c))
+* **deps:** update fosrl/newt docker tag to v1.12.3 ([#160](https://github.com/JeffResc/charts/issues/160)) ([2d693da](https://github.com/JeffResc/charts/commit/2d693da5854beac9371a256aa1ca01bb72656222))
+* **deps:** update fosrl/newt docker tag to v1.12.4 ([#170](https://github.com/JeffResc/charts/issues/170)) ([7b38a8c](https://github.com/JeffResc/charts/commit/7b38a8ce07fd23536aebd01d7d280fa3d3a6345d))
+* **deps:** update fosrl/newt docker tag to v1.12.5 ([#172](https://github.com/JeffResc/charts/issues/172)) ([8fc5ee1](https://github.com/JeffResc/charts/commit/8fc5ee12857779730b8f3fbf808e0b4705587e4a))
+* **deps:** update fosrl/newt docker tag to v1.13.0 ([#207](https://github.com/JeffResc/charts/issues/207)) ([a6778b4](https://github.com/JeffResc/charts/commit/a6778b498388e1b2d2e3767e59fc1fdaf5a0ac43))
+* **deps:** update fosrl/newt docker tag to v1.14.0 ([#232](https://github.com/JeffResc/charts/issues/232)) ([b08b3e9](https://github.com/JeffResc/charts/commit/b08b3e949d380ad3f5837c4dae6476d65f19d655))
+* **deps:** update fosrl/newt docker tag to v1.15.0 ([#244](https://github.com/JeffResc/charts/issues/244)) ([3d22972](https://github.com/JeffResc/charts/commit/3d22972b5e29e91adda88561200142b1201ee647))
+* **deps:** update fosrl/newt docker tag to v1.16.0 ([#270](https://github.com/JeffResc/charts/issues/270)) ([3fca285](https://github.com/JeffResc/charts/commit/3fca2851346dd60d92f45f75f0ff19c57556740b))
+* **deps:** update fosrl/newt docker tag to v1.17.0 ([#291](https://github.com/JeffResc/charts/issues/291)) ([311319c](https://github.com/JeffResc/charts/commit/311319c4094dd6e160eb3709701a88ed76b6d1ee))
+* **deps:** update fosrl/newt docker tag to v1.18.0 ([#309](https://github.com/JeffResc/charts/issues/309)) ([184a417](https://github.com/JeffResc/charts/commit/184a41737e1f1c0ebd93575085eac605b4e10161))
+* **deps:** update fosrl/newt docker tag to v1.18.1 ([#311](https://github.com/JeffResc/charts/issues/311)) ([5cf0b04](https://github.com/JeffResc/charts/commit/5cf0b04eed3512bb4cb6c36b873254c23ce73a50))
+* **deps:** update fosrl/newt docker tag to v1.19.0 ([#315](https://github.com/JeffResc/charts/issues/315)) ([d9e3760](https://github.com/JeffResc/charts/commit/d9e3760befdc3b1fc71ca521c54e796fcd1c1cb6))
+* **deps:** update fosrl/newt docker tag to v1.19.1 ([#323](https://github.com/JeffResc/charts/issues/323)) ([60ead86](https://github.com/JeffResc/charts/commit/60ead86c0c3cfae48eeffcddce1338e32339e8a8))
+* **deps:** update fosrl/newt docker tag to v1.20.0 ([#328](https://github.com/JeffResc/charts/issues/328)) ([37a56a8](https://github.com/JeffResc/charts/commit/37a56a8f2abf15ce810c35008f96fc92ca76d88f))
+* **deps:** update fosrl/newt docker tag to v1.20.1 ([#336](https://github.com/JeffResc/charts/issues/336)) ([cde21f3](https://github.com/JeffResc/charts/commit/cde21f3c0e93f7742ce57c2a3434a55b80116d18))
+* **deps:** update fosrl/newt docker tag to v1.21.0 ([#354](https://github.com/JeffResc/charts/issues/354)) ([063b13c](https://github.com/JeffResc/charts/commit/063b13ce86db2ba58d83c80a1b4227da1df9c1ef))
+* **deps:** update fosrl/newt docker tag to v1.22.0 ([#356](https://github.com/JeffResc/charts/issues/356)) ([a68f2f7](https://github.com/JeffResc/charts/commit/a68f2f70e182e2f913f00a4879927d0bab58eefb))
+* **deps:** update fosrl/newt docker tag to v1.22.1 ([#357](https://github.com/JeffResc/charts/issues/357)) ([a15b615](https://github.com/JeffResc/charts/commit/a15b61535f6c6b453312c720928f7d5485023c8b))
+* **deps:** update fosrl/newt docker tag to v1.22.2 ([#361](https://github.com/JeffResc/charts/issues/361)) ([a4f13f4](https://github.com/JeffResc/charts/commit/a4f13f4aad68d98fe7ecfee8d45ea870d46d05e6))
+* **deps:** update fosrl/newt docker tag to v1.23.0 ([#368](https://github.com/JeffResc/charts/issues/368)) ([9a06ffb](https://github.com/JeffResc/charts/commit/9a06ffb68a7de3b8b5a0e5c593a78e74619937b8))
+* **main:** release newt 0.1.1 ([7ad4348](https://github.com/JeffResc/charts/commit/7ad43480a144166f4991cba66525f1f570f88f3c))
+* **main:** release newt 0.1.1 ([cffcf65](https://github.com/JeffResc/charts/commit/cffcf652a5c50b19063f2dd0955cc5642d4b4fd7))
+* **main:** release newt 0.2.2 ([42042e3](https://github.com/JeffResc/charts/commit/42042e364520728eeef0de15bf8422426f6ec51f))
+* **main:** release newt 0.2.2 ([3a1563e](https://github.com/JeffResc/charts/commit/3a1563ef73afeadb71e3876dc6ce27560814eabb))
+
 ## [0.1.1](https://github.com/JeffResc/charts/compare/newt-0.2.2...newt-0.1.1) (2026-04-16)
 
 
