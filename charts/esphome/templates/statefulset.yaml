@@ -69,6 +69,10 @@ spec:
             {{- end }}
             - mountPath: /config
               name: config
+          {{- else }}
+          volumeMounts:
+            - mountPath: /config
+              name: config
           {{- end }}
       {{- if .Values.persistence.enabled }}
       volumes:
@@ -78,6 +82,10 @@ spec:
         - name: config
           persistentVolumeClaim:
             claimName: {{ .Values.persistence.name }}
+      {{- else }}
+      volumes:
+        - name: config
+          emptyDir: {}
       {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
