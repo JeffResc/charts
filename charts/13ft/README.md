@@ -58,16 +58,16 @@ helm uninstall 13ft
 | nodeSelector | object | `{}` | Node labels for pod assignment |
 | podAnnotations | object | `{}` | Additional annotations for the Pod resource |
 | podLabels | object | `{}` | Additional labels for the Pod resource |
-| podSecurityContext.fsGroup | int | `10099` | Group to mount volumes in as |
-| podSecurityContext.runAsUser | int | `10099` | User to run pod as |
+| podSecurityContext.fsGroup | int | `1000` | Group to mount volumes in as |
+| podSecurityContext.runAsUser | int | `1000` | User to run pod as |
 | replicaCount | int | `1` | Number of replicas of the 13ft Deployment |
 | resources.requests | object | `{}` |  |
 | securityContext.allowPrivilegeEscalation | bool | `false` | If privilege escalation should be allowed |
 | securityContext.capabilities.drop | list | `["ALL"]` | Capabilities to drop |
 | securityContext.readOnlyRootFilesystem | bool | `true` | If root filesystem should be read-only |
-| securityContext.runAsGroup | int | `10099` | Group to run pod as |
+| securityContext.runAsGroup | int | `1000` | Group to run pod as |
 | securityContext.runAsNonRoot | bool | `true` | If pod should be run as non-root |
-| securityContext.runAsUser | int | `10099` | User to run pod as |
+| securityContext.runAsUser | int | `1000` | User to run pod as |
 | securityContext.seccompProfile.type | string | `"RuntimeDefault"` | seccomp profile type |
 | service.port | int | `5000` | Service port to use |
 | service.type | string | `"ClusterIP"` | Service type to create |
