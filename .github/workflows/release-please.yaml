@@ -4,10 +4,16 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
+
+# Runs must not overlap: each one pushes to gh-pages and main.
+concurrency:
+  group: release-please
+  cancel-in-progress: false
 
 jobs:
   release-please:
@@ -101,3 +107,34 @@ jobs:
             git -C /tmp/gh-pages commit -m "chore: update charts table in README"
             git -C /tmp/gh-pages push origin HEAD:gh-pages
           fi
+
+  # Merges one release PR per run, then starts the next run to publish it.
+  # A merge made with GITHUB_TOKEN does not trigger a run by itself.
+  merge-release-pr:
+    needs: [release-please, publish]
+    if: ${{ !cancelled() && needs.release-please.result == 'success' && needs.publish.result != 'failure' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the next release PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          pr=$(gh pr list --state open --base main --label 'autorelease: pending' \
+            --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
+          if [ -z "$pr" ]; then
+            exit 0
+          fi
+
+          # GitHub needs a few seconds to compute this after release-please updates the branch.
+          for _ in $(seq 30); do
+            [ "$(gh pr view "$pr" --json mergeable --jq .mergeable)" = MERGEABLE ] && break
+            sleep 5
+          done
+
+          gh pr merge "$pr" --merge
+          gh workflow run release-please.yaml --ref main
