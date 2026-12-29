@@ -529,6 +529,31 @@ entries:
     version: 0.0.1
   manyfold:
   - apiVersion: v2
+    appVersion: 0.156.0
+    created: "2026-12-29T03:45:52.313329052Z"
+    dependencies:
+    - condition: valkey.enabled
+      name: valkey
+      repository: https://charts.bitnami.com/bitnami
+      version: 7.0.2
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 18.12.34
+    description: Organize and share your 3d print files
+    digest: fd587eba5c7d5f7bb01fc0eb538d3a5ad506984277b471fa44f768e4cb36c07a
+    maintainers:
+    - email: jeff@jeffresc.dev
+      name: Jeff Rescignano
+    name: manyfold
+    sources:
+    - https://github.com/jeffresc/charts
+    - https://github.com/manyfold3d/manyfold
+    type: application
+    urls:
+    - https://github.com/JeffResc/charts/releases/download/manyfold-1.0.4/manyfold-1.0.4.tgz
+    version: 1.0.4
+  - apiVersion: v2
     appVersion: 0.136.0
     created: "2026-04-11T15:31:55.511606404Z"
     dependencies:
@@ -1160,4 +1185,4 @@ entries:
     urls:
     - https://github.com/JeffResc/charts/releases/download/traccar-0.1.0/traccar-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-29T03:40:41.672030168Z"
+generated: "2026-12-29T03:45:52.303734718Z"
