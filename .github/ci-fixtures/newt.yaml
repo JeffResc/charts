@@ -1,0 +1,8 @@
+# Fake credentials. Newt starts with them but cannot connect to Pangolin.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: newt-secrets
+stringData:
+  newt_id: ci-fake-id
+  newt_secret: ci-fake-secret

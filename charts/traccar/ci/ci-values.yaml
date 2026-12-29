@@ -1,0 +1,3 @@
+# Used by `ct install` in CI only. Traccar needs a database to start.
+mysql:
+  enabled: true

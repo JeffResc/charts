@@ -1,0 +1,71 @@
+name: Install Test
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Find Affected Charts
+    runs-on: ubuntu-latest
+    outputs:
+      charts: ${{ steps.list.outputs.charts }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: azure/setup-helm@v5
+      - uses: helm/chart-testing-action@v2.9.0
+      - name: List charts to test
+        id: list
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          changed=$(git diff --name-only "origin/$BASE_REF...HEAD")
+          if grep -qE '^\.github/(workflows/install-test\.yaml$|ci-fixtures/|scripts/check-stability\.sh$|actions/helm-deps/)' <<< "$changed"; then
+            charts=$(ls -d charts/*)
+          else
+            charts=$(ct list-changed --target-branch "$BASE_REF")
+          fi
+          echo "charts=$(jq -Rnc '[inputs | select(length > 0) | ltrimstr("charts/")]' <<< "$charts")" | tee -a "$GITHUB_OUTPUT"
+
+  install:
+    name: Install (${{ matrix.chart }})
+    needs: changes
+    if: needs.changes.outputs.charts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        chart: ${{ fromJSON(needs.changes.outputs.charts) }}
+    env:
+      CHART: ${{ matrix.chart }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: azure/setup-helm@v5
+      - uses: ./.github/actions/helm-deps
+      - uses: helm/chart-testing-action@v2.9.0
+      - name: Create k3d cluster
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/k3d-io/k3d/v5.9.0/install.sh | TAG=v5.9.0 bash
+          k3d cluster create ci --wait --timeout 180s
+      - name: Apply CI fixtures
+        run: |
+          kubectl create namespace "$CHART"
+          fixtures=".github/ci-fixtures/$CHART.yaml"
+          if [[ -f $fixtures ]]; then
+            kubectl apply -n "$CHART" -f "$fixtures"
+            kubectl wait -n "$CHART" --for=condition=Available deployment --all --timeout=180s
+          fi
+      # The release name equals the chart name because traccar hardcodes resource names.
+      - name: Install and test chart
+        run: |
+          ct install --charts "charts/$CHART" --namespace "$CHART" --release-name "$CHART" \
+            --skip-clean-up --helm-extra-args '--timeout 10m'
+      - name: Check pods stay healthy
+        run: .github/scripts/check-stability.sh "$CHART"
