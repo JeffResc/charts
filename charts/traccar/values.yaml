@@ -153,6 +153,14 @@ loadBalancer:
 
 mysql:
   enabled: false
+  image:
+    # Bitnami removed the tag this subchart pins from bitnami/mysql
+    repository: bitnamilegacy/mysql
   auth:
     database: traccar
     username: traccar
+
+global:
+  security:
+    # Required by the Bitnami subchart to use a non-default image repository
+    allowInsecureImages: true

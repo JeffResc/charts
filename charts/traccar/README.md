@@ -52,6 +52,7 @@ helm uninstall traccar
 | config.values."database.url" | string | `"jdbc:mysql://traccar-mysql/traccar"` |  |
 | config.values."database.user" | string | `"traccar"` |  |
 | fullnameOverride | string | `""` |  |
+| global.security.allowInsecureImages | bool | `true` |  |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
 | image.repository | string | `"traccar/traccar"` |  |
 | image.tag | string | `""` |  |
@@ -76,6 +77,7 @@ helm uninstall traccar
 | mysql.auth.database | string | `"traccar"` |  |
 | mysql.auth.username | string | `"traccar"` |  |
 | mysql.enabled | bool | `false` |  |
+| mysql.image.repository | string | `"bitnamilegacy/mysql"` |  |
 | nameOverride | string | `""` |  |
 | nodeSelector | object | `{}` |  |
 | podAnnotations | object | `{}` |  |
