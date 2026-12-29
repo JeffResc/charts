@@ -79,7 +79,7 @@ helm install <chart-name> oci://ghcr.io/jeffresc/charts/<chart-name>
 </tr>
 <tr>
 <td markdown="span">traccar</td>
-<td markdown="span">0.2.1</td>
+<td markdown="span">0.2.2</td>
 <td markdown="span">6.18-alpine</td>
 <td markdown="span">Modern GPS Tracking Platform</td>
 </tr>
