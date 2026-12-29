@@ -1012,6 +1012,28 @@ entries:
     version: 0.1.0
   traccar:
   - apiVersion: v2
+    appVersion: 6.18-alpine
+    created: "2026-12-29T03:49:56.065239933Z"
+    dependencies:
+    - condition: mysql.enabled
+      name: mysql
+      repository: https://charts.bitnami.com/bitnami
+      version: 12.3.5
+    description: Modern GPS Tracking Platform
+    digest: 76d590be0ff45a818b86e518d3a99805e3ac9c47c410f23942f4fd167bb3d73e
+    icon: https://avatars.githubusercontent.com/u/37892282
+    maintainers:
+    - email: jeff@jeffresc.dev
+      name: Jeff Rescignano
+    name: traccar
+    sources:
+    - https://github.com/jeffresc/charts
+    - https://github.com/traccar/traccar
+    type: application
+    urls:
+    - https://github.com/JeffResc/charts/releases/download/traccar-0.2.2/traccar-0.2.2.tgz
+    version: 0.2.2
+  - apiVersion: v2
     appVersion: 6.7-alpine
     created: "2026-04-02T01:20:31.97590821Z"
     dependencies:
@@ -1204,4 +1226,4 @@ entries:
     urls:
     - https://github.com/JeffResc/charts/releases/download/traccar-0.1.0/traccar-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-29T03:47:57.221667501Z"
+generated: "2026-12-29T03:49:56.060738312Z"
