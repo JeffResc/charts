@@ -1,0 +1,1 @@
+{{- include "wardrowbe.deployment" (dict "root" . "component" "frontend" "values" .Values.frontend "image" "frontend" "env" (include "wardrowbe.frontendEnv" .) "port" 3000 "uploads" false) }}

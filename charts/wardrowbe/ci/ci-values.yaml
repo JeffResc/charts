@@ -1,0 +1,6 @@
+# Used by `ct install` in CI only. The backend needs a login method to start.
+auth:
+  devMode: true
+# CI has no AI provider.
+ai:
+  enabled: false

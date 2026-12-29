@@ -1,0 +1,17 @@
+{{- if not (or .Values.auth.oidc.issuerUrl .Values.auth.forwardAuth.secret .Values.auth.forwardAuth.existingSecret .Values.auth.devMode) }}
+WARNING: No authentication is configured, so nobody can sign in.
+Set auth.oidc, auth.forwardAuth or (for local testing only) auth.devMode.
+
+{{ end }}
+{{- if .Values.ingress.enabled }}
+Open {{ .Values.appUrl }}
+{{- else }}
+Ingress is disabled. Route traffic for {{ .Values.appUrl }} to these services:
+
+  /api/v1 -> {{ include "wardrowbe.fullname" . }}-backend.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.backend.service.port }}
+  /       -> {{ include "wardrowbe.fullname" . }}-frontend.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.frontend.service.port }}
+
+For a quick test:
+
+  kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "wardrowbe.fullname" . }}-frontend 3000:{{ .Values.frontend.service.port }}
+{{- end }}

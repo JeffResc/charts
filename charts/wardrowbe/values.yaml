@@ -1,0 +1,431 @@
+# Default values for wardrowbe.
+
+## Global parameters
+# -- Name override
+nameOverride: ""
+# -- Full name override
+fullnameOverride: ""
+# -- Docker registry pull secrets
+imagePullSecrets: []
+
+## Image parameters
+image:
+  # -- Image repository. The backend and frontend are tags of the same repository.
+  repository: ghcr.io/anyesh/wardrowbe
+  # -- App version of the images, without the `backend-`/`frontend-` prefix. Defaults to the chart appVersion.
+  tag: ""
+  # -- Image pull policy
+  pullPolicy: IfNotPresent
+
+# -- Public URL of the application, without a trailing slash
+appUrl: "http://localhost:3000"
+
+## Authentication parameters
+## Configure OIDC, forward-auth or both. Without one of them (or devMode) nobody can sign in.
+auth:
+  # -- Passwordless development login. Ignored by the backend when OIDC or forward-auth is set. Never use it on an exposed instance.
+  devMode: false
+  oidc:
+    # -- OIDC issuer URL
+    issuerUrl: ""
+    # -- OIDC client ID
+    clientId: ""
+    # -- OIDC client secret
+    clientSecret: ""
+    # -- Separate public client ID for the mobile app
+    mobileClientId: ""
+    # -- OIDC end session URL, used on logout
+    endSessionUrl: ""
+    # -- Existing secret with the client ID and client secret. Replaces `clientId` and `clientSecret`.
+    existingSecret: ""
+    # -- Key of the client ID in `existingSecret`
+    clientIdKey: oidc-client-id
+    # -- Key of the client secret in `existingSecret`
+    clientSecretKey: oidc-client-secret
+  forwardAuth:
+    # -- Shared secret that your auth proxy sends as `X-Forward-Auth-Secret` (at least 32 characters)
+    secret: ""
+    # -- Existing secret with the shared secret. Replaces `secret`.
+    existingSecret: ""
+    # -- Key of the shared secret in `existingSecret`
+    secretKey: forward-auth-secret
+    # -- Logout URL of your auth proxy
+    logoutUrl: ""
+    # -- TinyAuth URL, when TinyAuth is the auth proxy
+    tinyauthUrl: ""
+
+## Application secrets
+secrets:
+  # -- Key that signs backend tokens. Generated and kept across upgrades when empty.
+  secretKey: ""
+  # -- NextAuth secret. Generated and kept across upgrades when empty.
+  nextauthSecret: ""
+  # -- Existing secret with both keys. Set this with GitOps tools, which cannot keep generated values.
+  existingSecret: ""
+  # -- Key of the backend secret key in `existingSecret`
+  secretKeyKey: secret-key
+  # -- Key of the NextAuth secret in `existingSecret`
+  nextauthSecretKey: nextauth-secret
+
+## AI parameters
+ai:
+  # -- Set to false to run without internal AI
+  enabled: true
+  # -- OpenAI-compatible API base URL (OpenAI, Ollama, LocalAI, ...)
+  baseUrl: "https://api.openai.com/v1"
+  # -- Vision model, comma-separated for rotation
+  visionModel: "gpt-4o"
+  # -- Text model, comma-separated for rotation
+  textModel: "gpt-4o"
+  # -- API key
+  apiKey: ""
+  # -- Existing secret with the API key. Replaces `apiKey`.
+  existingSecret: ""
+  # -- Key of the API key in `existingSecret`
+  apiKeyKey: ai-api-key
+
+## Notification parameters
+notifications:
+  ntfy:
+    # -- ntfy server URL
+    server: ""
+    # -- ntfy access token
+    token: ""
+    # -- Existing secret with the token. Replaces `token`.
+    existingSecret: ""
+    # -- Key of the token in `existingSecret`
+    tokenKey: ntfy-token
+  smtp:
+    # -- SMTP host
+    host: ""
+    # -- SMTP port
+    port: 587
+    # -- Use TLS
+    useTls: true
+    # -- Sender address
+    fromEmail: ""
+    # -- Sender name
+    fromName: "Wardrowbe"
+    # -- SMTP username
+    user: ""
+    # -- SMTP password
+    password: ""
+    # -- Existing secret with the username and password. Replaces `user` and `password`.
+    existingSecret: ""
+    # -- Key of the username in `existingSecret`
+    userKey: smtp-user
+    # -- Key of the password in `existingSecret`
+    passwordKey: smtp-password
+
+# -- Extra non-secret settings for the backend and workers, as environment variables.
+# See the upstream `.env.example`. These override the values the chart sets.
+config:
+  LOG_LEVEL: INFO
+  # Number of proxies in front of the API that append to X-Forwarded-For
+  TRUSTED_PROXY_COUNT: "1"
+
+# -- Extra environment variables for all application containers
+extraEnv: []
+# -- Extra `envFrom` sources for all application containers
+extraEnvFrom: []
+
+## Database migrations
+migrations:
+  # -- Run `alembic upgrade head` in an init container of the backend
+  enabled: true
+
+## Backend (API) parameters
+backend:
+  # -- Number of backend replicas. Keep 1 while `migrations.enabled` is true.
+  replicaCount: 1
+  # -- Deployment strategy. `Recreate` stops the old API before the migrations run.
+  strategy:
+    type: Recreate
+  service:
+    # -- Backend service type
+    type: ClusterIP
+    # -- Backend service port
+    port: 8000
+    # -- Backend service annotations
+    annotations: {}
+  # -- Backend resources
+  resources: {}
+  # -- Backend pod security context
+  podSecurityContext:
+    fsGroup: 1000
+  # -- Backend container security context
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop: [ALL]
+    seccompProfile:
+      type: RuntimeDefault
+  # -- Backend liveness probe
+  livenessProbe:
+    httpGet:
+      path: /api/v1/health
+      port: http
+    initialDelaySeconds: 30
+    periodSeconds: 30
+    timeoutSeconds: 10
+  # -- Backend readiness probe
+  readinessProbe:
+    httpGet:
+      path: /api/v1/health
+      port: http
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 5
+  # -- Backend pod annotations
+  podAnnotations: {}
+  # -- Backend pod labels
+  podLabels: {}
+  # -- Backend node selector
+  nodeSelector: {}
+  # -- Backend tolerations
+  tolerations: []
+  # -- Backend affinity
+  affinity: {}
+  # -- Extra environment variables for the backend
+  extraEnv: []
+  # -- Extra volumes for the backend
+  extraVolumes: []
+  # -- Extra volume mounts for the backend
+  extraVolumeMounts: []
+
+## Frontend (web) parameters
+frontend:
+  # -- Number of frontend replicas
+  replicaCount: 1
+  # -- Deployment strategy
+  strategy: {}
+  service:
+    # -- Frontend service type
+    type: ClusterIP
+    # -- Frontend service port
+    port: 3000
+    # -- Frontend service annotations
+    annotations: {}
+  # -- Frontend resources
+  resources: {}
+  # -- Frontend pod security context
+  podSecurityContext: {}
+  # -- Frontend container security context
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1001
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop: [ALL]
+    seccompProfile:
+      type: RuntimeDefault
+  # -- Frontend liveness probe
+  livenessProbe:
+    httpGet:
+      path: /
+      port: http
+    initialDelaySeconds: 30
+    periodSeconds: 30
+    timeoutSeconds: 10
+  # -- Frontend readiness probe
+  readinessProbe:
+    httpGet:
+      path: /
+      port: http
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 5
+  # -- Frontend pod annotations
+  podAnnotations: {}
+  # -- Frontend pod labels
+  podLabels: {}
+  # -- Frontend node selector
+  nodeSelector: {}
+  # -- Frontend tolerations
+  tolerations: []
+  # -- Frontend affinity
+  affinity: {}
+  # -- Extra environment variables for the frontend
+  extraEnv: []
+  # -- Extra volumes for the frontend
+  extraVolumes: []
+  # -- Extra volume mounts for the frontend
+  extraVolumeMounts: []
+
+## Worker (AI tagging and scheduled jobs) parameters
+worker:
+  # -- Number of worker replicas
+  replicaCount: 1
+  # -- Deployment strategy
+  strategy: {}
+  # -- Worker resources
+  resources: {}
+  # -- Worker pod security context
+  podSecurityContext:
+    fsGroup: 1000
+  # -- Worker container security context
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop: [ALL]
+    seccompProfile:
+      type: RuntimeDefault
+  # -- Worker pod annotations
+  podAnnotations: {}
+  # -- Worker pod labels
+  podLabels: {}
+  # -- Worker node selector
+  nodeSelector: {}
+  # -- Worker tolerations
+  tolerations: []
+  # -- Worker affinity
+  affinity: {}
+  # -- Extra environment variables for the worker
+  extraEnv: []
+  # -- Extra volumes for the worker
+  extraVolumes: []
+  # -- Extra volume mounts for the worker
+  extraVolumeMounts: []
+
+## Image worker (rotation and background removal) parameters
+imageWorker:
+  # -- Deploy the image worker. Without it, rotation and background removal jobs stay queued.
+  enabled: true
+  # -- Number of image worker replicas
+  replicaCount: 1
+  # -- Deployment strategy
+  strategy: {}
+  # -- Image worker resources. Upstream suggests a 1Gi memory limit for rembg.
+  resources: {}
+  # -- Image worker pod security context
+  podSecurityContext:
+    fsGroup: 1000
+  # -- Image worker container security context
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop: [ALL]
+    seccompProfile:
+      type: RuntimeDefault
+  # -- Image worker pod annotations
+  podAnnotations: {}
+  # -- Image worker pod labels
+  podLabels: {}
+  # -- Image worker node selector
+  nodeSelector: {}
+  # -- Image worker tolerations
+  tolerations: []
+  # -- Image worker affinity
+  affinity: {}
+  # -- Extra environment variables for the image worker
+  extraEnv: []
+  # -- Extra volumes for the image worker
+  extraVolumes: []
+  # -- Extra volume mounts for the image worker
+  extraVolumeMounts: []
+
+## Service account parameters
+serviceAccount:
+  # -- Specifies whether a service account should be created
+  create: false
+  # -- Automatically mount the ServiceAccount's API credentials
+  automount: false
+  # -- Annotations for the ServiceAccount
+  annotations: {}
+  # -- Name of the ServiceAccount
+  name: ""
+
+## Persistence for uploaded images, shared by the backend and both workers
+persistence:
+  # -- Use a PersistentVolumeClaim. When false, uploads are lost on restart and not shared between pods.
+  enabled: true
+  # -- Use an existing claim instead of creating one
+  existingClaim: ""
+  # -- Storage class
+  storageClass: ""
+  # -- Access modes. Without ReadWriteMany, the chart schedules all pods that mount the volume on one node.
+  accessModes:
+    - ReadWriteOnce
+  # -- Size
+  size: 10Gi
+  # -- PVC annotations. The default keeps your uploads on `helm uninstall`.
+  annotations:
+    helm.sh/resource-policy: keep
+
+## Ingress parameters
+## Leave disabled to route traffic yourself, for example with an Istio VirtualService.
+ingress:
+  # -- Create an Ingress that routes `/api/v1` to the backend and `/` to the frontend
+  enabled: false
+  # -- IngressClass name
+  className: ""
+  # -- Ingress annotations
+  annotations: {}
+  # -- Hostnames
+  hosts: []
+  # -- TLS configuration
+  tls: []
+
+## Valkey subchart, see https://github.com/valkey-io/valkey-helm
+valkey:
+  # -- Deploy Valkey. When false, set `externalValkey`.
+  enabled: true
+  persistence:
+    # -- Keep the job queue across restarts
+    enabled: true
+    # -- Valkey volume size
+    size: 1Gi
+  # -- Extra Valkey configuration
+  extraConfig: |
+    appendonly yes
+
+## External Redis-compatible server. A value here takes precedence over the subchart.
+externalValkey:
+  # -- URL such as `redis://host:6379/0`
+  url: ""
+  # -- Existing secret with the URL, for servers with a password
+  existingSecret: ""
+  # -- Key of the URL in `existingSecret`
+  urlKey: redis-url
+
+## PostgreSQL subchart, see https://github.com/CloudPirates-io/helm-charts/tree/main/charts/postgres
+postgresql:
+  # -- Deploy PostgreSQL. When false, set `externalDatabase`.
+  enabled: true
+  image:
+    # -- PostgreSQL version. Changing the major version needs a manual data migration.
+    tag: "15"
+  auth:
+    # -- Database user
+    username: wardrowbe
+    # -- Database name
+    database: wardrowbe
+    # -- Database password, generated when empty. Use only URL-safe characters.
+    password: ""
+    # -- Existing secret with the password under `postgres-password`
+    existingSecret: ""
+
+## External PostgreSQL, used when `postgresql.enabled` is false
+externalDatabase:
+  # -- Database host
+  host: ""
+  # -- Database port
+  port: 5432
+  # -- Database user
+  username: wardrowbe
+  # -- Database name
+  database: wardrowbe
+  # -- Database password. Use only URL-safe characters.
+  password: ""
+  # -- Existing secret with the password or the full URL
+  existingSecret: ""
+  # -- Key of the password in `existingSecret`
+  passwordKey: postgres-password
+  # -- Key in `existingSecret` with a full `postgresql+asyncpg://` URL. Replaces all other fields.
+  urlKey: ""

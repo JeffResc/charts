@@ -1,0 +1,3 @@
+{{- if .Values.imageWorker.enabled }}
+{{- include "wardrowbe.deployment" (dict "root" . "component" "image-worker" "values" .Values.imageWorker "image" "backend" "env" (include "wardrowbe.backendEnv" .) "command" (list "arq" "app.workers.image_worker.ImageWorkerSettings") "uploads" true) }}
+{{- end }}

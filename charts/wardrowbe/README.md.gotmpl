@@ -1,0 +1,110 @@
+{{ template "chart.header" . }}
+
+> For the latest released documentation, parameters, and changelog, visit [charts.jeffresc.dev](https://charts.jeffresc.dev).
+
+Helm chart for deploying [Wardrowbe](https://github.com/Anyesh/wardrowbe).
+
+This chart is not maintained by the upstream project and any issues with the chart should be raised [here](https://github.com/JeffResc/charts/issues/new).
+
+## Source code
+
+- https://github.com/Anyesh/wardrowbe
+
+## TL;DR
+
+### Using Helm Repository
+```
+helm repo add jeffresc https://charts.jeffresc.dev
+helm repo update
+helm install wardrowbe jeffresc/wardrowbe
+```
+
+### Using OCI Registry (GHCR)
+```
+helm install wardrowbe oci://ghcr.io/jeffresc/charts/wardrowbe
+```
+
+## Uninstalling the Chart
+```
+helm uninstall wardrowbe
+```
+
+The uploads claim and the PostgreSQL volume stay after uninstall.
+The generated database password does not stay. To reinstall on the same volume, set `postgresql.auth.password` or `postgresql.auth.existingSecret` before the first install.
+
+## Example values
+
+```yaml
+appUrl: https://wardrobe.example.com
+auth:
+  oidc:
+    issuerUrl: https://auth.example.com
+    clientId: wardrowbe
+    clientSecret: change-me
+ai:
+  baseUrl: http://ollama.ollama.svc:11434/v1
+  visionModel: llava:7b
+  textModel: gemma3
+config:
+  AI_TIMEOUT: "300"
+```
+
+## Routing with Istio
+
+The Ingress is disabled by default. This VirtualService does the same routing for a release named `wardrowbe`:
+
+```yaml
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: wardrowbe
+spec:
+  hosts:
+    - wardrobe.example.com
+  gateways:
+    - istio-system/gateway
+  http:
+    - match:
+        - uri:
+            prefix: /api/v1/
+      route:
+        - destination:
+            host: wardrowbe-backend
+            port:
+              number: 8000
+    - route:
+        - destination:
+            host: wardrowbe-frontend
+            port:
+              number: 3000
+```
+
+AI requests can take minutes. Do not set a short `timeout` on the API route.
+
+## External PostgreSQL and Valkey
+
+```yaml
+postgresql:
+  enabled: false
+externalDatabase:
+  host: postgres.example.com
+  existingSecret: wardrowbe-db   # key: postgres-password
+valkey:
+  enabled: false
+externalValkey:
+  url: redis://valkey.example.com:6379/0
+```
+
+## Notes
+
+- **GitOps**: tools that render with `helm template` (Argo CD, for example) cannot read back generated secrets, so they change on every sync. Set `secrets.existingSecret` and `postgresql.auth.existingSecret`.
+- **Upgrades**: the backend migrates the database when it starts. Back up the database before you upgrade, because a downgrade can lose data.
+- **Storage**: with a `ReadWriteOnce` volume, the backend and workers run on the same node.
+
+{{ template "chart.requirementsSection" . }}
+
+{{ template "chart.valuesSection" . }}
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for the full release history.
