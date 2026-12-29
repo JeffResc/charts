@@ -24,7 +24,7 @@ The scope (e.g. `feat(traccar):`) should be the chart name. This is what Release
 2. Open a PR against `main` — CI will run `helm lint` and `kubeconform` validation
 3. Merge the PR with a conventional commit message
 4. Release Please will open (or update) a release PR for that chart, bumping `Chart.yaml` version and updating `CHANGELOG.md`
-5. When the release PR is merged, CI will automatically:
+5. CI merges the release PR, then automatically:
    - Package and publish the chart to the Helm repo and GHCR
    - Update the Helm index on `gh-pages`
    - Regenerate the charts table in `README.md` on both `main` and `gh-pages`
