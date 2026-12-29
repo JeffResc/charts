@@ -54,12 +54,16 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/k3d-io/k3d/v5.9.0/install.sh | TAG=v5.9.0 bash
           k3d cluster create ci --wait --timeout 180s
+          # The API can refuse connections for a few seconds after k3d returns.
+          timeout 120 bash -c 'until kubectl wait --for=condition=Ready nodes --all --timeout=10s; do sleep 2; done'
       - name: Apply CI fixtures
         run: |
           kubectl create namespace "$CHART"
           fixtures=".github/ci-fixtures/$CHART.yaml"
           if [[ -f $fixtures ]]; then
             kubectl apply -n "$CHART" -f "$fixtures"
+          fi
+          if [[ -n $(kubectl get deployments -n "$CHART" -o name) ]]; then
             kubectl wait -n "$CHART" --for=condition=Available deployment --all --timeout=180s
           fi
       # The release name equals the chart name because traccar hardcodes resource names.
@@ -69,3 +73,15 @@ jobs:
             --skip-clean-up --helm-extra-args '--timeout 10m'
       - name: Check pods stay healthy
         run: .github/scripts/check-stability.sh "$CHART"
+      - name: Show diagnostics
+        if: failure()
+        run: |
+          kubectl get pods -n "$CHART" -o wide
+          kubectl describe pods -n "$CHART"
+          kubectl get events -n "$CHART" --sort-by=.lastTimestamp
+          for pod in $(kubectl get pods -n "$CHART" -o name); do
+            echo "::group::Logs of $pod"
+            kubectl logs -n "$CHART" "$pod" --all-containers --tail=100 || true
+            kubectl logs -n "$CHART" "$pod" --all-containers --tail=100 --previous || true
+            echo "::endgroup::"
+          done
