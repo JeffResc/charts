@@ -43,8 +43,8 @@ helm install <chart-name> oci://ghcr.io/jeffresc/charts/<chart-name>
 <tbody>
 <tr>
 <td markdown="span">13ft</td>
-<td markdown="span">0.2.1</td>
-<td markdown="span">0.5.0</td>
+<td markdown="span">0.2.2</td>
+<td markdown="span">0.5.1</td>
 <td markdown="span">Custom 12ft.io replacement</td>
 </tr>
 <tr>
