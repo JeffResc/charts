@@ -61,7 +61,7 @@ helm install <chart-name> oci://ghcr.io/jeffresc/charts/<chart-name>
 </tr>
 <tr>
 <td markdown="span">it-tools</td>
-<td markdown="span">0.2.0</td>
+<td markdown="span">0.2.1</td>
 <td markdown="span">2026.11.22</td>
 <td markdown="span">Collection of handy online tools for developers, with great UX</td>
 </tr>
