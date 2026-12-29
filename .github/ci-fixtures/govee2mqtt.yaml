@@ -1,4 +1,13 @@
 # Throwaway MQTT broker without authentication. The name matches the chart's default mqtt.host.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mqtt
+data:
+  mosquitto.conf: |
+    listener 1883
+    allow_anonymous true
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -14,13 +23,20 @@ spec:
     spec:
       containers:
         - name: mosquitto
-          image: eclipse-mosquitto:2
-          command: ["mosquitto", "-c", "/mosquitto-no-auth.conf"]
+          image: eclipse-mosquitto:2.1.4-alpine
+          command: ["mosquitto", "-c", "/etc/ci/mosquitto.conf"]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/ci
           ports:
             - containerPort: 1883
           readinessProbe:
             tcpSocket:
               port: 1883
+      volumes:
+        - name: config
+          configMap:
+            name: mqtt
 ---
 apiVersion: v1
 kind: Service

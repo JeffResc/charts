@@ -56,6 +56,8 @@ jobs:
           k3d cluster create ci --wait --timeout 180s
           # The API can refuse connections for a few seconds after k3d returns.
           timeout 120 bash -c 'until kubectl wait --for=condition=Ready nodes --all --timeout=10s; do sleep 2; done'
+          # Helm tests resolve service names, so cluster DNS must be up too.
+          timeout 120 bash -c 'until kubectl rollout status -n kube-system deployment/coredns --timeout=10s; do sleep 2; done'
       - name: Apply CI fixtures
         run: |
           kubectl create namespace "$CHART"
