@@ -24,10 +24,11 @@ spec:
       containers:
         - name: mosquitto
           image: eclipse-mosquitto:2.1.4-alpine
-          command: ["mosquitto", "-c", "/etc/ci/mosquitto.conf"]
+          command: ["mosquitto", "-c", "/etc/mosquitto/mosquitto.conf"]
+          # The AppArmor profile on Ubuntu runners only lets mosquitto read below /etc/mosquitto.
           volumeMounts:
             - name: config
-              mountPath: /etc/ci
+              mountPath: /etc/mosquitto
           ports:
             - containerPort: 1883
           readinessProbe:
