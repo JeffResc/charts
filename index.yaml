@@ -855,6 +855,22 @@ entries:
     version: 0.1.0
   newt:
   - apiVersion: v2
+    appVersion: 1.23.0
+    created: "2026-12-29T03:40:41.672518056Z"
+    description: Tunneling client for Pangolin - secure WireGuard proxy
+    digest: 6b7d8c7f2ba9e4768c4e2c880f42aff2409a25be7a985847d3c67ae09eeb943f
+    maintainers:
+    - email: jeff@jeffresc.dev
+      name: Jeff Rescignano
+    name: newt
+    sources:
+    - https://github.com/jeffresc/charts
+    - https://github.com/fosrl/newt
+    type: application
+    urls:
+    - https://github.com/JeffResc/charts/releases/download/newt-0.2.2/newt-0.2.2.tgz
+    version: 0.2.2
+  - apiVersion: v2
     appVersion: 1.10.4
     created: "2026-04-02T02:23:14.703622488Z"
     description: Tunneling client for Pangolin - secure WireGuard proxy
@@ -1144,4 +1160,4 @@ entries:
     urls:
     - https://github.com/JeffResc/charts/releases/download/traccar-0.1.0/traccar-0.1.0.tgz
     version: 0.1.0
-generated: "2026-04-16T15:44:29.784838506Z"
+generated: "2026-12-29T03:40:41.672030168Z"
