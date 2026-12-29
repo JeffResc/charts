@@ -81,6 +81,8 @@ jobs:
           kubectl get pods -n "$CHART" -o wide
           kubectl describe pods -n "$CHART"
           kubectl get events -n "$CHART" --sort-by=.lastTimestamp
+          # Some failures come from the runner's kernel, for example an AppArmor profile.
+          sudo dmesg | grep -i 'apparmor="DENIED"' | tail -n 20 || true
           for pod in $(kubectl get pods -n "$CHART" -o name); do
             echo "::group::Logs of $pod"
             kubectl logs -n "$CHART" "$pod" --all-containers --tail=100 || true
