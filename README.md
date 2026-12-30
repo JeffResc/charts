@@ -83,6 +83,12 @@ helm install <chart-name> oci://ghcr.io/jeffresc/charts/<chart-name>
 <td markdown="span">6.18-alpine</td>
 <td markdown="span">Modern GPS Tracking Platform</td>
 </tr>
+<tr>
+<td markdown="span">wardrowbe</td>
+<td markdown="span">0.1.0</td>
+<td markdown="span">1.16.0</td>
+<td markdown="span">Self-hosted wardrobe manager with AI-powered outfit suggestions</td>
+</tr>
 </tbody>
 </table>
 <!-- CHARTS_TABLE_END -->
