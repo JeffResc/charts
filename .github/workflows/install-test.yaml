@@ -89,3 +89,20 @@ jobs:
             kubectl logs -n "$CHART" "$pod" --all-containers --tail=100 --previous || true
             echo "::endgroup::"
           done
+
+  # One check name that stays the same whichever charts are tested.
+  result:
+    name: Install Test
+    needs: [changes, install]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Check the install jobs
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          INSTALL: ${{ needs.install.result }}
+        run: |
+          echo "changes=$CHANGES install=$INSTALL"
+          # The install job is skipped when no chart is affected.
+          [[ $CHANGES == success && ($INSTALL == success || $INSTALL == skipped) ]]
