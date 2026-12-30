@@ -49,7 +49,7 @@ helm install <chart-name> oci://ghcr.io/jeffresc/charts/<chart-name>
 </tr>
 <tr>
 <td markdown="span">esphome</td>
-<td markdown="span">0.2.3</td>
+<td markdown="span">0.2.4</td>
 <td markdown="span">2026.12.3</td>
 <td markdown="span">ESPHome is a system to control your microcontrollers by simple yet powerful configuration files and control them remotely through Home Automation systems.</td>
 </tr>
