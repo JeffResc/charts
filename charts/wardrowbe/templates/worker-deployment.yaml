@@ -1,0 +1,1 @@
+{{- include "wardrowbe.deployment" (dict "root" . "component" "worker" "values" .Values.worker "image" "backend" "env" (include "wardrowbe.backendEnv" .) "command" (list "arq" "app.workers.worker.WorkerSettings") "uploads" true) }}

@@ -1,0 +1,24 @@
+{{- range $component, $service := dict "backend" .Values.backend.service "frontend" .Values.frontend.service }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "wardrowbe.fullname" $ }}-{{ $component }}
+  labels:
+    {{- include "wardrowbe.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $component }}
+  {{- with $service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ $service.type }}
+  ports:
+    - name: http
+      port: {{ $service.port }}
+      targetPort: http
+      protocol: TCP
+  selector:
+    {{- include "wardrowbe.selectorLabels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $component }}
+{{- end }}

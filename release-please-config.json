@@ -39,6 +39,11 @@
     "charts/traccar": {
       "component": "traccar",
       "paths": ["charts/traccar"]
+    },
+    "charts/wardrowbe": {
+      "component": "wardrowbe",
+      "paths": ["charts/wardrowbe"],
+      "initial-version": "0.1.0"
     }
   }
 }

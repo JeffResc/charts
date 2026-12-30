@@ -1,0 +1,27 @@
+{{- $config := dict
+  "APP_URL" .Values.appUrl
+  "STORAGE_PATH" "/data/uploads"
+  "DEBUG" (toString .Values.auth.devMode)
+  "OIDC_ISSUER_URL" .Values.auth.oidc.issuerUrl
+  "OIDC_MOBILE_CLIENT_ID" .Values.auth.oidc.mobileClientId
+  "AI_INTERNAL_ENABLED" (toString .Values.ai.enabled)
+  "AI_BASE_URL" .Values.ai.baseUrl
+  "AI_VISION_MODEL" .Values.ai.visionModel
+  "AI_TEXT_MODEL" .Values.ai.textModel
+  "NTFY_SERVER" .Values.notifications.ntfy.server
+  "SMTP_HOST" .Values.notifications.smtp.host
+  "SMTP_PORT" (toString .Values.notifications.smtp.port)
+  "SMTP_USE_TLS" (toString .Values.notifications.smtp.useTls)
+  "SMTP_FROM_EMAIL" .Values.notifications.smtp.fromEmail
+  "SMTP_FROM_NAME" .Values.notifications.smtp.fromName
+-}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "wardrowbe.fullname" . }}
+  labels:
+    {{- include "wardrowbe.labels" . | nindent 4 }}
+data:
+  {{- range $name, $value := mergeOverwrite $config (deepCopy .Values.config) }}
+  {{ $name }}: {{ $value | toString | quote }}
+  {{- end }}
