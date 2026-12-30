@@ -55,9 +55,9 @@ serviceAccount:
 ## Pod security context parameters
 podSecurityContext:
   # -- User to run pod as
-  runAsUser: 10099
+  runAsUser: 1000
   # -- Group to mount volumes in as
-  fsGroup: 10099
+  fsGroup: 1000
 
 ## Security context parameters
 securityContext:
@@ -70,9 +70,9 @@ securityContext:
   # -- If pod should be run as non-root
   runAsNonRoot: true
   # -- User to run pod as
-  runAsUser: 10099
+  runAsUser: 1000
   # -- Group to run pod as
-  runAsGroup: 10099
+  runAsGroup: 1000
   # -- If privilege escalation should be allowed
   allowPrivilegeEscalation: false
   seccompProfile:
