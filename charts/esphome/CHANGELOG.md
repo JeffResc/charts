@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/JeffResc/charts/compare/esphome-0.2.3...esphome-0.2.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* **esphome:** mount a writable /config when persistence is disabled ([9d57e08](https://github.com/JeffResc/charts/commit/9d57e08d8014d19dd3b89f97a14df142f958350c))
+
 ## [0.2.3](https://github.com/JeffResc/charts/compare/esphome-0.2.2...esphome-0.2.3) (2026-12-29)
 
 
