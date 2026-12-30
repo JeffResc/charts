@@ -21,13 +21,24 @@ The scope (e.g. `feat(traccar):`) should be the chart name. This is what Release
 ### Workflow
 
 1. Make your changes to a chart under `charts/<name>/`
-2. Open a PR against `main` — CI will run `helm lint` and `kubeconform` validation
+2. Open a PR against `main` — CI will run `helm lint`, `kubeconform` validation and the [install test](#install-test)
 3. Merge the PR with a conventional commit message
 4. Release Please will open (or update) a release PR for that chart, bumping `Chart.yaml` version and updating `CHANGELOG.md`
 5. CI merges the release PR, then automatically:
    - Package and publish the chart to the Helm repo and GHCR
    - Update the Helm index on `gh-pages`
    - Regenerate the charts table in `README.md` on both `main` and `gh-pages`
+
+### Install test
+
+CI installs each chart that your PR changes on a [k3d](https://k3d.io) cluster. It runs `ct install`, which includes `helm test`. Then all pods must stay Ready with no new restarts for 60 seconds. A change to the test itself tests all charts.
+
+The `Install Test` check shows the overall result. Release PRs merge without CI checks.
+
+If a chart cannot start with its default values:
+
+- Put test-only values in `charts/<name>/ci/ci-values.yaml`, and add `ci/` to the chart's `.helmignore`. Do not change the chart defaults for CI.
+- Put resources that must exist first, such as fake secrets, in `.github/ci-fixtures/<name>.yaml`. CI applies this file to a namespace with the chart's name.
 
 ### Adding a new chart
 

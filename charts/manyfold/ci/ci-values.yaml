@@ -3,7 +3,3 @@ postgresql:
   enabled: true
 valkey:
   enabled: true
-env:
-  # Single-user mode signs visitors in through a redirect loop that the wget test hook cannot follow
-  MULTIUSER:
-    value: "enabled"
