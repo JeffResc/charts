@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/JeffResc/charts/compare/traccar-0.2.2...traccar-0.2.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* **traccar:** pull the bundled MySQL image from bitnamilegacy ([b0e57ad](https://github.com/JeffResc/charts/commit/b0e57adce2ff987ac48923006faa933c64481c6e))
+
 ## [0.2.2](https://github.com/JeffResc/charts/compare/traccar-0.2.1...traccar-0.2.2) (2026-12-29)
 
 
