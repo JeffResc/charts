@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/JeffResc/charts/compare/13ft-0.2.2...13ft-0.2.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* **13ft:** run as the image user and mount a writable /tmp ([e26743e](https://github.com/JeffResc/charts/commit/e26743e0adee09dc8b302993824125502c3fa35c))
+
 ## [0.2.2](https://github.com/JeffResc/charts/compare/13ft-0.2.1...13ft-0.2.2) (2026-12-29)
 
 
