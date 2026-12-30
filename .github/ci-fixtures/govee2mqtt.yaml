@@ -25,10 +25,12 @@ spec:
         - name: mosquitto
           image: eclipse-mosquitto:2.1.4-alpine
           command: ["mosquitto", "-c", "/etc/mosquitto/mosquitto.conf"]
-          # The AppArmor profile on Ubuntu runners only lets mosquitto read below /etc/mosquitto.
+          # Ubuntu runners apply their mosquitto AppArmor profile inside the cluster. It denies
+          # other paths, so subPath puts a real file at the default location.
           volumeMounts:
             - name: config
-              mountPath: /etc/mosquitto
+              mountPath: /etc/mosquitto/mosquitto.conf
+              subPath: mosquitto.conf
           ports:
             - containerPort: 1883
           readinessProbe:
