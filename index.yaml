@@ -1332,4 +1332,31 @@ entries:
     urls:
     - https://github.com/JeffResc/charts/releases/download/traccar-0.1.0/traccar-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-30T00:22:15.543095659Z"
+  wardrowbe:
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2026-12-30T00:45:30.588892775Z"
+    dependencies:
+    - condition: valkey.enabled
+      name: valkey
+      repository: https://valkey.io/valkey-helm/
+      version: 1.1.1
+    - alias: postgresql
+      condition: postgresql.enabled
+      name: postgres
+      repository: oci://registry-1.docker.io/cloudpirates
+      version: 0.24.2
+    description: Self-hosted wardrobe manager with AI-powered outfit suggestions
+    digest: fc7fa80093dfa1e6c84da65826cced83f7ce99011bf6ac623beb293b86d5bc3f
+    maintainers:
+    - email: jeff@jeffresc.dev
+      name: Jeff Rescignano
+    name: wardrowbe
+    sources:
+    - https://github.com/jeffresc/charts
+    - https://github.com/Anyesh/wardrowbe
+    type: application
+    urls:
+    - https://github.com/JeffResc/charts/releases/download/wardrowbe-0.1.0/wardrowbe-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-30T00:45:30.583671204Z"
