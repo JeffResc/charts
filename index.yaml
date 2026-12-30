@@ -100,6 +100,25 @@ entries:
   esphome:
   - apiVersion: v2
     appVersion: 2026.12.3
+    created: "2026-12-30T00:18:10.62947344Z"
+    description: ESPHome is a system to control your microcontrollers by simple yet
+      powerful configuration files and control them remotely through Home Automation
+      systems.
+    digest: f5e50ecf4de0b894bc391cba0d61d921c25160d327218d65f0d4137f822bd0b6
+    icon: https://avatars.githubusercontent.com/u/45919759
+    maintainers:
+    - email: jeff@jeffresc.dev
+      name: Jeff Rescignano
+    name: esphome
+    sources:
+    - https://github.com/jeffresc/charts
+    - https://github.com/esphome/esphome
+    type: application
+    urls:
+    - https://github.com/JeffResc/charts/releases/download/esphome-0.2.4/esphome-0.2.4.tgz
+    version: 0.2.4
+  - apiVersion: v2
+    appVersion: 2026.12.3
     created: "2026-12-29T03:47:57.222247827Z"
     description: ESPHome is a system to control your microcontrollers by simple yet
       powerful configuration files and control them remotely through Home Automation
@@ -1275,4 +1294,4 @@ entries:
     urls:
     - https://github.com/JeffResc/charts/releases/download/traccar-0.1.0/traccar-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-29T22:32:12.991831337Z"
+generated: "2026-12-30T00:18:10.628383922Z"
